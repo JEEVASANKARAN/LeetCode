@@ -11,16 +11,16 @@ class Cashier {
     }
     
     public double getBill(int[] product, int[] amount) {
-        customerCount += 1;
+        customerCount++;
 
         double bill = 0;
 
         for(int i = 0; i < product.length; i++){
-            bill = bill + (map.get(product[i]) * amount[i]);
+            bill += (map.get(product[i]) * amount[i]);
         }
 
         if(customerCount == n){
-            bill = bill * ((100 - discount) / (double) 100);
+            bill = bill * ((100 - discount) / 100.0 );
             customerCount = 0;
         }
 
