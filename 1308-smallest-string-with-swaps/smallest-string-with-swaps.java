@@ -18,7 +18,6 @@ class Solution {
 
         Map<Integer, int[]> freq = new HashMap<>();
 
-        // Build frequency arrays for each component
         for (int i = 0; i < n; i++) {
             int root = find(parent, i);
 
@@ -30,7 +29,6 @@ class Solution {
 
         int[] next = new int[n];
 
-        // Reconstruct the smallest string
         for (int i = 0; i < n; i++) {
 
             int root = find(parent, i);
