@@ -34,7 +34,7 @@ class Solution {
             int root = find(parent, i);
             int[] count = freq.get(root);
 
-            while (count[next[i]] == 0) {
+            while (next[i] < 26 && count[next[i]] == 0) {
                 next[i]++;
             }
 
