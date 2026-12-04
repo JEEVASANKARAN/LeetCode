@@ -1,58 +1,73 @@
 class Solution {
-    int[] parent;
-    int[] rank;
-    public String smallestStringWithSwaps(String s, List<List<Integer>> pairs) {
+
+    public String smallestStringWithSwaps(
+        String s, List<List<Integer>> pairs) {
+
         int n = s.length();
-        parent = new int[n];
-        rank = new int[n];
 
-        for(int i = 0; i < n; i++) parent[i] = i;
+        int[] parent = new int[n];
+        int[] rank = new int[n];
 
-        for(List<Integer> pair : pairs){
-            union(pair.get(0), pair.get(1));
+        for (int i = 0; i < n; i++) {
+            parent[i] = i;
         }
 
-        Map<Integer, PriorityQueue<Character>> map = new HashMap<>();
-
-        for(int i = 0; i < n; i++){
-            int root = find(i);
-
-            map.computeIfAbsent(root, k -> new PriorityQueue<>()).offer(s.charAt(i));
+        for (List<Integer> p : pairs) {
+            union(parent, rank, p.get(0), p.get(1));
         }
 
-        StringBuilder sb = new StringBuilder();
+        Map<Integer, int[]> freq = new HashMap<>();
 
-        for(int i = 0; i < n; i++){
-            int root = find(i);
-            sb.append(map.get(root).poll());
+        // Build frequency arrays for each component
+        for (int i = 0; i < n; i++) {
+            int root = find(parent, i);
+
+            freq.computeIfAbsent(root, k -> new int[26])
+                [s.charAt(i) - 'a']++;
         }
 
-        return sb.toString();
+        StringBuilder result = new StringBuilder();
+
+        int[] next = new int[n];
+
+        // Reconstruct the smallest string
+        for (int i = 0; i < n; i++) {
+
+            int root = find(parent, i);
+            int[] count = freq.get(root);
+
+            while (next[i] < 26 && count[next[i]] == 0) {
+                next[i]++;
+            }
+
+            result.append((char) ('a' + next[i]));
+            count[next[i]]--;
+        }
+
+        return result.toString();
     }
 
-    public int find(int x){
-
-        if(parent[x] != x) parent[x] = find(parent[x]);
-
+    private int find(int[] parent, int x) {
+        if (parent[x] != x) {
+            parent[x] = find(parent, parent[x]);
+        }
         return parent[x];
     }
 
-    public void union(int x, int y){
+    private void union(int[] parent, int[] rank, int x, int y) {
 
-        int rootX = find(x);
-        int rootY = find(y);
+        int px = find(parent, x);
+        int py = find(parent, y);
 
-        if(rootX == rootY) return;
+        if (px == py) return;
 
-        if(rank[rootX] < rank[rootY]){
-            parent[rootX] = rootY;
-        }
-        else if(rank[rootX] > parent[rootY]){
-            parent[rootY] = rootX;
-        }
-        else{
-            parent[rootY] = rootX;
-            rank[rootX]++;
+        if (rank[px] < rank[py]) {
+            parent[px] = py;
+        } else if (rank[px] > rank[py]) {
+            parent[py] = px;
+        } else {
+            parent[py] = px;
+            rank[px]++;
         }
     }
 }
