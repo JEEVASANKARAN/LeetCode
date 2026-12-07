@@ -1,30 +1,26 @@
 class Solution {
-    private int findParent(int [] parent, int i){
-        if(parent[i] != i){
-            parent[i] = findParent(parent, parent[i]);
+    int[] parent;
+    public int[] findRedundantConnection(int[][] edges) {
+        int n = edges.length;
+        parent = new int[n + 1];
+
+        for(int i = 1; i <= n; i++) parent[i] = i;
+
+        for(int[] edge : edges){
+            int x = find(edge[0]);
+            int y = find(edge[1]);
+
+            if(x != y) parent[y] = x;
+            else return edge;
         }
-        return parent[i];
+
+        return new int[0];
     }
 
-    public int[] findRedundantConnection(int[][] edges) {
-        ArrayList<int []> res = new ArrayList<>();
-        int n = edges.length;
-        int [] parent = new int [n+1];
+    public int find(int x){
 
-        for(int i = 0 ; i<= n ; i++) parent[i] = i;
+        if(parent[x] != x) parent[x] = find(parent[x]);
 
-        for(int [] e : edges){
-            int u = e[0];
-            int v = e[1];
-            int pu = findParent(parent, u);
-            int pv = findParent(parent, v);
-            
-            if(pu != pv){
-                parent[pu] = pv;
-            }
-            else res.add(e);
-        }
-
-        return res.get(res.size()-1);
+        return parent[x];
     }
 }
