@@ -1,82 +1,96 @@
 
 class Solution {
 
-    Map<String, String> parent = new HashMap<>();
-    Map<String, Integer> size = new HashMap<>();
+    private int[] parent;
+    private int[] size;
 
-    String find(String x) {
-        if (!parent.get(x).equals(x)) {
-            parent.put(x, find(parent.get(x)));
+    private int find(int x) {
+        if (parent[x] != x) {
+            parent[x] = find(parent[x]);
         }
-        return parent.get(x);
+        return parent[x];
     }
 
-    void union(String x, String y) {
+    private void union(int x, int y) {
+        int px = find(x);
+        int py = find(y);
 
-        String px = find(x);
-        String py = find(y);
+        if (px == py) return;
 
-        if (px.equals(py)) return;
-
-        if (size.get(px) < size.get(py)) {
-            String temp = px;
+        if (size[px] < size[py]) {
+            int temp = px;
             px = py;
             py = temp;
         }
 
-        parent.put(py, px);
-        size.put(px, size.get(px) + size.get(py));
+        parent[py] = px;
+        size[px] += size[py];
     }
 
     public List<List<String>> accountsMerge(
-        List<List<String>> accounts) {
+            List<List<String>> accounts) {
 
+        // Step 1: Assign an integer ID to every unique email
+        Map<String, Integer> emailToId = new HashMap<>();
         Map<String, String> emailToName = new HashMap<>();
 
-        // 1. Initialize email nodes and connect emails
-        for (List<String> acc : accounts) {
+        int id = 0;
 
-            String name = acc.get(0);
-            String firstEmail = acc.get(1);
+        for (List<String> account : accounts) {
+            String name = account.get(0);
 
-            for (int i = 1; i < acc.size(); i++) {
+            for (int i = 1; i < account.size(); i++) {
+                String email = account.get(i);
 
-                String email = acc.get(i);
-
-                parent.putIfAbsent(email, email);
-                size.putIfAbsent(email, 1);
+                if (!emailToId.containsKey(email)) {
+                    emailToId.put(email, id++);
+                }
 
                 emailToName.put(email, name);
-
-                union(firstEmail, email);
             }
         }
 
-        // 2. Group emails by their DSU root
-        Map<String, List<String>> groups = new HashMap<>();
+        // Step 2: Initialize DSU arrays
+        parent = new int[id];
+        size = new int[id];
 
-        for (String email : parent.keySet()) {
-
-            String root = find(email);
-
-            groups.computeIfAbsent(
-                root, k -> new ArrayList<>()
-            ).add(email);
+        for (int i = 0; i < id; i++) {
+            parent[i] = i;
+            size[i] = 1;
         }
 
-        // 3. Sort emails and construct answer
+        // Step 3: Union all emails belonging to the same account
+        for (List<String> account : accounts) {
+            int firstEmail = emailToId.get(account.get(1));
+
+            for (int i = 2; i < account.size(); i++) {
+                int currentEmail = emailToId.get(account.get(i));
+                union(firstEmail, currentEmail);
+            }
+        }
+
+        // Step 4: Group emails by DSU root
+        Map<Integer, List<String>> groups = new HashMap<>();
+
+        for (String email : emailToId.keySet()) {
+            int emailId = emailToId.get(email);
+            int root = find(emailId);
+
+            groups.computeIfAbsent(root, k -> new ArrayList<>())
+                  .add(email);
+        }
+
+        // Step 5: Sort each group and construct the answer
         List<List<String>> result = new ArrayList<>();
 
         for (List<String> emails : groups.values()) {
-
             Collections.sort(emails);
 
-            List<String> account = new ArrayList<>();
+            List<String> mergedAccount = new ArrayList<>();
+            mergedAccount.add(emailToName.get(emails.get(0)));
+            mergedAccount.addAll(emails);
 
-            account.add(emailToName.get(emails.get(0)));
-            account.addAll(emails);
-
-            result.add(account);
+            result.add(mergedAccount);
         }
 
         return result;
