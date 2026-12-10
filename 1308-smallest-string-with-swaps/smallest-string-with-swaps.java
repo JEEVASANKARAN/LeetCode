@@ -26,19 +26,19 @@ class Solution {
 
         StringBuilder result = new StringBuilder();
 
-        int[] next = new int[n];
 
         for (int i = 0; i < n; i++) {
+            int next = 0;
 
             int root = find(parent, i);
             int[] count = freq.get(root);
 
-            while (next[i] < 26 && count[next[i]] == 0) {
-                next[i]++;
+            while (next < 26 && count[next] == 0) {
+                next++;
             }
 
-            result.append((char) ('a' + next[i]));
-            count[next[i]]--;
+            result.append((char) ('a' + next));
+            count[next]--;
         }
 
         return result.toString();
