@@ -3,9 +3,10 @@ class Solution {
         int n = nums.length;
         Map<Integer, Integer> hash = new HashMap<>();
 
-        for(int i = 0; i < n; i++) hash.put(nums[i], i);
+        for (int i = 0; i < n; i++)
+            hash.put(nums[i], i);
 
-        for(int[] op : operations){
+        for (int[] op : operations) {
             int from = op[0];
             int to = op[1];
 
