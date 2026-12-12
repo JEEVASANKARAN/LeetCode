@@ -1,7 +1,6 @@
 class Solution {
     public long maxProduct(int[] nums) {
-        long max = (long) Math.pow(10, 5);
-
+        
         long fmax = 0L;
         long smax = 0L;
 
@@ -19,6 +18,6 @@ class Solution {
 
         }
 
-        return fmax * smax * max;
+        return fmax * smax * 100000L;
     }
 }
