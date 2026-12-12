@@ -2,22 +2,22 @@ class Solution {
     public long maxProduct(int[] nums) {
         long max = (long) Math.pow(10, 5);
 
-        long fmax = 0;
-        long smax = 0;
+        long fmax = 0L;
+        long smax = 0L;
 
         for(long i : nums){
 
-            if(Math.abs(i) > Math.abs(fmax)){
+            long v = Math.abs(i);
+
+            if(v > fmax){
                 smax = fmax;
-                fmax = i;
+                fmax = v;
             }
-            else if(Math.abs(i) > Math.abs(smax) && Math.abs(i) <= Math.abs(fmax)){
-                smax =  i;
+            else if(v > smax && v <= fmax){
+                smax =  v;
             }
 
         }
-
-        if(fmax * smax < 0) return (long) Math.abs(fmax * smax *  max);
 
         return fmax * smax * max;
     }
