@@ -1,7 +1,6 @@
 class Solution {
     public long maxProduct(int[] nums) {
-        long pmax = (long) Math.pow(10, 5);
-        long nmax = (long) Math.pow(-10, 5);
+        long max = (long) Math.pow(10, 5);
 
         long fmax = 0;
         long smax = 0;
@@ -17,9 +16,9 @@ class Solution {
             }
 
         }
-        
-        if((long) fmax * smax < 0) return (long) fmax * smax *  nmax;
 
-        return fmax * smax * pmax;
+        if(fmax * smax < 0) return (long) Math.abs(fmax * smax *  max);
+
+        return fmax * smax * max;
     }
 }
