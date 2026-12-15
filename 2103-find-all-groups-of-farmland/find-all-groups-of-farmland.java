@@ -1,58 +1,49 @@
 class Solution {
-
-    int count = -1;
-    List<List<Integer>> data = new ArrayList<>();
-    int[][] directions = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
     public int[][] findFarmland(int[][] land) {
-
         int n = land.length;
         int m = land[0].length;
-        boolean[][] visited = new boolean[n][m];
+
+        List<int[]> list = new ArrayList<>();
 
         for(int i = 0; i < n; i++){
             for(int j = 0; j < m; j++){
-
-                if(land[i][j] == 1 && !visited[i][j]){
-                    count++;
-                    data.add(new ArrayList<>());
-                    data.get(count).add(i);
-                    data.get(count).add(j);
-                    dfs(i, j, n, m, land, visited);
+                if(land[i][j] == 1){
+                    list.add(dfs(i, j, n, m, land));
                 }
             }
         }
 
-        if(count == -1) return new int[0][0];
+        int[][] res = new int[list.size()][];
 
-        int[][] res = new int[data.size()][4];
-        for(int i = 0; i < data.size(); i++){
-            for(int j = 0; j < 4; j++){
-                res[i][j] = data.get(i).get(j);
-            }
+        for(int i = 0; i < list.size(); i++){
+            res[i] = list.get(i);
         }
 
         return res;
     }
 
-    public void dfs(int r, int c, int n, int m, int[][] grid, boolean[][] visited){
-        visited[r][c] = true;
+    int[] dfs(int r, int c, int n, int m, int[][] land){
 
-        boolean isRight = (r == n -1) || (grid[r + 1][c] == 0);
-        boolean isBottom = (c == m - 1) || (grid[r][c + 1] == 0);
+        int er = 0, ec = 0;
 
-        if(isRight && isBottom){
-            data.get(count).add(r);
-            data.get(count).add(c);
-            return;
+        for(int i = r; i < n; i++){
+            if(land[i][c] == 0) break;
+
+            er = i;
         }
 
-        for(int[] direction : directions){
-            int nr = r + direction[0];
-            int nc = c + direction[1];
+        for(int i = c; i < m; i++){
+            if(land[r][i] == 0) break;
 
-            if(nr >= 0 && nr < n && nc >= 0 && nc < m && grid[nr][nc] == 1 && !visited[nr][nc]){
-                dfs(nr, nc, n, m, grid, visited);
+            ec = i;
+        }
+
+        for(int i = r; i <= er; i++){
+            for(int j = c; j <= ec; j++){
+                land[i][j] = 0;
             }
         }
+
+        return new int[]{r, c, er, ec};
     }
 }
