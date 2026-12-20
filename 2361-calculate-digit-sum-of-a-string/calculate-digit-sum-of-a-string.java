@@ -5,10 +5,12 @@ class Solution {
         StringBuilder sb = new StringBuilder();
 
         for(int i = 0; i < s.length(); i += k){
+            
             int end = Math.min(s.length(), i + k);
             int sum = stringSum(s.substring(i, end));
             sb.append(sum);
         }
+
         return digitSum(sb.toString(), k);
     }
     public int stringSum(String s){
