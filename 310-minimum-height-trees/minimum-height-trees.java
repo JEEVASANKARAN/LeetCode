@@ -44,8 +44,8 @@ class Solution {
                 }
             }
         }
-        
-        while(q.size() > 0) res.add(q.poll());
+
+        while(!q.isEmpty()) res.add(q.poll());
 
         return res;
     }
