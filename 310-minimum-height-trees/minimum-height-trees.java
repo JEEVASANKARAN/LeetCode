@@ -1,5 +1,11 @@
 class Solution {
     public List<Integer> findMinHeightTrees(int n, int[][] edges) {
+
+        List<Integer> res = new ArrayList<>();
+        if(n == 1){
+            res.add(0);
+            return res;
+        }
         Map<Integer, List<Integer>> graph = new HashMap<>();
         int degree[] = new int[n];
 
@@ -38,14 +44,7 @@ class Solution {
                 }
             }
         }
-
-        List<Integer> res = new ArrayList<>();
-
-        if(n == 1){
-            res.add(0);
-            return res;
-        }
-
+        
         while(q.size() > 0) res.add(q.poll());
 
         return res;
