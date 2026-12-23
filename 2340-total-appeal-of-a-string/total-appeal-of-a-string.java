@@ -1,21 +1,16 @@
 class Solution {
     public long appealSum(String s) {
-        int n = s.length();
-        if(n == 1) return 1;
-
         int[] last = new int[26];
         Arrays.fill(last, -1);
-        
-        long res = 0;
+        long curr = 0, res = 0;
 
-        for(int i = 0; i < n; i++){
+        for(int i = 0; i < s.length(); i++){
             char c = s.charAt(i);
 
-            last[c - 'a'] = i;
+            curr += (i - last[c - 'a']);
+            res += curr;
 
-            for(int j = 0; j < 26; j++){
-                res += (last[j] + 1);
-            }
+            last[c - 'a'] = i;
         }
 
         return res;
