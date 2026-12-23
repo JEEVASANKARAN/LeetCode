@@ -1,16 +1,19 @@
 class Solution {
     public long appealSum(String s) {
-        int[] last = new int[26];
-        Arrays.fill(last, -1);
-        long curr = 0, res = 0;
+        int n = s.length();
+        if(n == 1) return 1;
 
-        for(int i = 0; i < s.length(); i++){
+        Map<Character, Integer> map = new HashMap<>();
+        long res = 0, curr = 0;
+
+        for(int i = 0; i < n; i++){
             char c = s.charAt(i);
 
-            curr += (i - last[c - 'a']);
+            curr += (i - map.getOrDefault(c, -1));
+
             res += curr;
 
-            last[c - 'a'] = i;
+            map.put(c, i);
         }
 
         return res;
