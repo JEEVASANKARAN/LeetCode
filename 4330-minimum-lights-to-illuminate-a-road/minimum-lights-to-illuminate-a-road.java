@@ -11,7 +11,7 @@ class Solution {
                 lit[Math.min(n - 1, i + v) + 1]--;
             }
         }
-
+        
         int c = 0, ans = 0;
 
         for(int i = 0; i < n; i++){
