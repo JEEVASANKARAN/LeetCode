@@ -1,8 +1,5 @@
 class Solution {
-
-    public Solution(){
-        for(int i = 0; i < 301; i++) kthDistinct(new String[0], 0);
-    }
+    
     public String kthDistinct(String[] arr, int k) {
         Map<String, Integer> freq = new HashMap<>();
 
