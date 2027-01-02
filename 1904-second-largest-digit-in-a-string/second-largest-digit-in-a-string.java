@@ -6,7 +6,7 @@ class Solution {
         for(int i = 0; i < s.length(); i++){
             char c = s.charAt(i);
 
-            if(Character.isDigit(c)){
+            if(c >= 'a' && c <= 'z') continue;
                 int val = c -'0';
 
                 if(val > fMax){
@@ -17,7 +17,6 @@ class Solution {
                 if(val > sMax && val < fMax){
                     sMax = val;
                 }
-            }
         }
 
         return sMax;
