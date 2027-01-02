@@ -20,8 +20,6 @@ class Solution {
             }
         }
 
-        if(fMax == -1 || sMax == -1) return -1;
-
         return sMax;
     }
 }
