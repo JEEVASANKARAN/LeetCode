@@ -1,9 +1,17 @@
 class Solution {
     public boolean checkString(String s) {
-        char[] arr = s.toCharArray();
-        Arrays.sort(arr);
-        String res = new String(arr);
+        int count = 0;
 
-        return s.equals(res);
+        for(char c : s.toCharArray()){
+            if(c == 'a') count++;
+        }
+
+        for(char c : s.toCharArray()){
+            if(c == 'b' && count != 0) return false;
+            if(c == 'a') count--;
+            //if(count == 0) break;
+        }
+
+        return true;
     }
 }
